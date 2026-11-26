@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 
-APP="学习倒计时.app"
+APP="/Applications/学习倒计时.app"
 EXT="StudyTimer"
 
 if ! command -v swiftc >/dev/null 2>&1; then
@@ -47,3 +47,4 @@ codesign --force --sign - "$APP" >/dev/null 2>&1 || true
 
 echo "✓ 已生成 $APP"
 echo "  运行：open \"$APP\""
+  Launchpad 里叫「学习倒计时」"

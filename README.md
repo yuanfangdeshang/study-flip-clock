@@ -15,7 +15,7 @@ A tiny, always-on-top study timer for macOS — **flip-clock digits on a floatin
 ## Usage
 
 ```
-open 学习倒计时.app
+open "/Applications/学习倒计时.app"
 ```
 
 - **Double-click** the numbers → duration panel (1–60 min, presets 5/10/15/25/45/60, ⏎ to start).
@@ -25,13 +25,13 @@ open 学习倒计时.app
 ## Build from source
 
 ```bash
-./build.sh          # compiles main.swift → 学习倒计时.app, writes Info.plist, signs ad-hoc
-open 学习倒计时.app
+./build.sh          # compiles main.swift straight into /Applications/学习倒计时.app
+open "/Applications/学习倒计时.app"
 ```
 
 One file, `main.swift` (AppKit + Core Animation, no dependencies). Layout constants live in `WidgetView.update()`; the glass layers (`sheenLayer`, `bottomShadeLayer`, `rimLayer`, `bottomLine`) hang off `tint.layer`, because anything attached to `self.layer` gets buried under the backdrop and tint subviews.
 
-macOS 11+ · Apple Silicon or Intel · `LSUIElement` (no Dock icon).
+macOS 11+ · Apple Silicon or Intel · `LSUIElement` (no Dock icon). The build lands in `/Applications`, so it shows up in **Launchpad** and Spotlight with no copy/paste dance.
 
 ## Notes on the glass
 
