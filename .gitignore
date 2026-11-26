@@ -1,0 +1,5 @@
+*.app/
+学习倒计时.app/
+*.zip
+.DS_Store
+.build/
